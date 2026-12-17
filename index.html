@@ -10,10 +10,11 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
+  <style>html{background:#0B1620;}body{opacity:0;}</style>
 </head>
 
 <body>
-  <header class="nav-wrap">
+  <header class="nav-wrap" data-anim="nav">
     <div class="nav-bar" id="nav-bar">
       <a class="brand" href="#top">
         <img class="brand-mark" src="/vakratund-mark.svg" alt="Vakratund Travels" width="38" height="22" />
@@ -33,11 +34,11 @@
   </header>
 
   <main>
-    <section class="hero" id="top">
+    <section class="hero" id="top" data-anim="hero">
       <div class="hero-inner">
-        <p class="hero-script">Explore</p>
-        <h1 class="hero-title">THE WORLD</h1>
-        <div class="hero-cta-row">
+        <p class="hero-script" data-anim="hero-script">Explore</p>
+        <h1 class="hero-title" data-anim="hero-title">THE WORLD</h1>
+        <div class="hero-cta-row" data-anim="hero-cta">
           <a class="btn-lime" href="#enquire">Book Now</a>
           <a class="btn-circle" href="#enquire" aria-label="Enquire now">&#8599;</a>
         </div>
@@ -45,14 +46,14 @@
 
       <div class="hero-bottom">
         <div class="container hero-bottom-inner">
-          <div class="trust-pill">
+          <div class="trust-pill" data-anim="hero-card">
             <div class="avatars" aria-hidden="true">
               <span>RR</span><span>MS</span><span>AK</span>
             </div>
             <span>Travel, arranged in person<br />Begum Bazar, Hyderabad</span>
           </div>
 
-          <div class="stat-glass">
+          <div class="stat-glass" data-anim="hero-card">
             <div class="avatars" style="justify-content:center" aria-hidden="true">
               <span>4.9</span><span>★</span>
             </div>
@@ -118,82 +119,354 @@
       </div>
     </section>
 
-    <section class="section" id="destinations" style="padding-top:0;">
+    <section class="vt-dest-section" id="destinations">
+      <div class="container">
+        <div class="vt-dest-header">
+          <h2 class="vt-dest-heading">Where would you like to wake up next?</h2>
+          <div class="vt-dest-controls">
+            <button class="vt-dest-arrow" type="button" id="vt-dest-prev" aria-label="Previous destination">&#8592;</button>
+            <button class="vt-dest-arrow" type="button" id="vt-dest-next" aria-label="Next destination">&#8594;</button>
+          </div>
+        </div>
+
+        <div
+          class="vt-dest-stage"
+          id="vt-dest-stage"
+          tabindex="0"
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Destinations"
+        >
+          <div class="vt-dest-glow" aria-hidden="true"></div>
+          <canvas class="vt-dest-canvas" id="vt-dest-canvas" aria-hidden="true"></canvas>
+
+          <!-- CONFIRM WITH VAKRATUND BEFORE ADDING SERVICE CLAIMS -->
+          <ul class="vt-dest-list" id="vt-dest-list">
+            <li class="vt-dest-item" data-index="0">
+              <a class="vt-dest-card" href="#enquire" data-dest="Dubai">
+                <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Dubai</h3><p>Desert, creek and skyline.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="1">
+              <a class="vt-dest-card" href="#enquire" data-dest="Singapore">
+                <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Singapore</h3><p>Waterfront gardens and island shores.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="2">
+              <a class="vt-dest-card" href="#enquire" data-dest="Bangkok">
+                <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Bangkok</h3><p>Riverfront temples and vibrant markets.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="3">
+              <a class="vt-dest-card" href="#enquire" data-dest="Switzerland">
+                <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Switzerland</h3><p>Alpine valleys, lakes and mountain peaks.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="4">
+              <a class="vt-dest-card" href="#enquire" data-dest="Maldives">
+                <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Maldives</h3><p>Clear lagoons and coral atolls.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="5">
+              <a class="vt-dest-card" href="#enquire" data-dest="Bali">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Bali</h3><p>Terraced hills, temples and beaches.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="6">
+              <a class="vt-dest-card" href="#enquire" data-dest="Ladakh">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Ladakh</h3><p>High mountain passes and clear lakes.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="7">
+              <a class="vt-dest-card" href="#enquire" data-dest="Goa">
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Goa</h3><p>Palm-lined coast and quiet beaches.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="8">
+              <a class="vt-dest-card" href="#enquire" data-dest="Kashmir">
+                <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Kashmir</h3><p>Lakes, pine valleys and snow-capped ridges.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="9">
+              <a class="vt-dest-card" href="#enquire" data-dest="Kerala">
+                <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Kerala</h3><p>Backwaters, tea hills and spice gardens.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="10">
+              <a class="vt-dest-card" href="#enquire" data-dest="Rajasthan">
+                <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Rajasthan</h3><p>Hilltop forts, desert dunes and palaces.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="11">
+              <a class="vt-dest-card" href="#enquire" data-dest="Andaman">
+                <img src="/images/destinations/andaman.jpg" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Andaman &amp; Nicobar</h3><p>Turquoise bays, coral reefs and island coves.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="12">
+              <a class="vt-dest-card" href="#enquire" data-dest="Varanasi &amp; Ayodhya">
+                <img src="/images/destinations/varanasi-ayodhya.jpg" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Varanasi &amp; Ayodhya</h3><p>River ghats, evening aarti and sacred temples.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="13">
+              <a class="vt-dest-card" href="#enquire" data-dest="Kedarnath &amp; Badrinath">
+                <img src="/images/destinations/kedarnath-badrinath.jpg" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Kedarnath &amp; Badrinath</h3><p>Himalayan shrines and high-altitude valleys.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="14">
+              <a class="vt-dest-card" href="#enquire" data-dest="Shimla &amp; Manali">
+                <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Shimla &amp; Manali</h3><p>Pine ridges, snow passes and cedar valleys.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="15">
+              <a class="vt-dest-card" href="#enquire" data-dest="Coorg &amp; Ooty">
+                <img src="/images/destinations/coorg-ooty.jpg" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Coorg &amp; Ooty</h3><p>Misty coffee estates and Nilgiri hills.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="16">
+              <a class="vt-dest-card" href="#enquire" data-dest="Tirupati Balaji">
+                <img src="/images/destinations/tirupati.jpg" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Tirupati Balaji</h3><p>Tirumala temple darshan and hill shrine.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="17">
+              <a class="vt-dest-card" href="#enquire" data-dest="Shirdi &amp; Nashik">
+                <img src="/images/destinations/shirdi-nashik.jpg" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Shirdi &amp; Nashik</h3><p>Sai Baba temple and Trimbakeshwar circuit.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="18">
+              <a class="vt-dest-card" href="#enquire" data-dest="Vaishno Devi">
+                <img src="/images/destinations/vaishno-devi.jpg" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Vaishno Devi</h3><p>Trikuta mountain cave shrine in Katra.</p></div>
+              </a>
+            </li>
+            <li class="vt-dest-item" data-index="19">
+              <a class="vt-dest-card" href="#enquire" data-dest="Rameshwaram &amp; Madurai">
+                <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=80" alt="" width="900" height="675" loading="lazy" decoding="async" />
+                <div class="vt-dest-card-body"><h3>Rameshwaram &amp; Madurai</h3><p>Sacred temple corridors and coastal shrines.</p></div>
+              </a>
+            </li>
+          </ul>
+
+          <div class="vt-dest-detail" id="vt-dest-detail">
+            <div class="vt-dest-detail-text">
+              <h3 id="vt-dest-detail-name">Dubai</h3>
+              <p id="vt-dest-detail-desc">Desert, creek and skyline.</p>
+            </div>
+            <button class="vt-btn-primary" type="button" id="vt-dest-enquire">
+              Enquire about Dubai
+            </button>
+          </div>
+        </div>
+
+        <div class="vt-sr-only" aria-live="polite" id="vt-dest-live"></div>
+      </div>
+    </section>
+
+    <section class="section vt-reviews-section" id="reviews">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Destinations</span>
-            <h2>Where would you like to wake up next?</h2>
+            <h2>What travellers say</h2>
           </div>
-          <a class="link-arrow" href="#enquire">View All Services &#8599;</a>
+          <div class="reviews-controls">
+            <button class="reviews-btn" type="button" id="reviews-prev" aria-label="Previous review">&#8592;</button>
+            <button class="reviews-btn" type="button" id="reviews-next" aria-label="Next review">&#8594;</button>
+          </div>
         </div>
 
-        <div class="cards-grid">
-          <a class="dest-card" href="#enquire" data-dest="Dubai">
-            <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=800&q=80"
-              alt="Dubai" />
-            <div class="dest-card-body">
-              <span class="pill-tag">Dubai, UAE</span>
-              <div>
-                <h3>Desert &amp; Creekside</h3>
-                <p>Visas, flights, and family stays.</p>
-              </div>
+        <div class="reviews-track" id="reviews-track" tabindex="0" aria-label="Customer reviews carousel">
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-date">2 months ago</span>
             </div>
-          </a>
+            <p class="review-text">
+              "We recently completed our spiritual tour covering Kashi, Ayodhya, Gaya, and Prayagraj, flawlessly organized by Vakratunda Travels. Special thanks to Mr. C. Satish—his profound knowledge, immense patience, and care made our family journey smooth and fulfilling."
+            </p>
+            <div class="review-author">
+              <strong>Neroop Sai</strong>
+              <span>Kashi, Ayodhya, Gaya &amp; Prayagraj</span>
+            </div>
+          </article>
 
-          <a class="dest-card" href="#enquire" data-dest="Singapore">
-            <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80"
-              alt="Singapore" />
-            <div class="dest-card-body">
-              <span class="pill-tag">Singapore</span>
-              <div>
-                <h3>Marina Bay &amp; Sentosa</h3>
-                <p>Direct flights and Form 14A visas.</p>
-              </div>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-date">Google Review</span>
             </div>
-          </a>
+            <p class="review-text">
+              "We recently had the pleasure of completing our first international trip to Phuket and Krabi as a couple. The hotel accommodations were excellent, transportation was punctual, and every aspect was thoughtfully organized for complete peace of mind."
+            </p>
+            <div class="review-author">
+              <strong>Poornima Mane</strong>
+              <span>Phuket &amp; Krabi</span>
+            </div>
+          </article>
 
-          <a class="dest-card" href="#enquire" data-dest="Ladakh">
-            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80"
-              alt="Ladakh" />
-            <div class="dest-card-body">
-              <span class="pill-tag">Ladakh, India</span>
-              <div>
-                <h3>The Mountains &amp; Passes</h3>
-                <p>Acclimatised itineraries with local drivers.</p>
-              </div>
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-date">1 month ago</span>
             </div>
-          </a>
+            <p class="review-text">
+              "A heartfelt thank you to Vakratund Travellers for making our Andaman trip so beautiful, comfortable, and memorable! Airport pickups, ferry arrangements, hotel bookings, and sightseeing were all managed wonderfully."
+            </p>
+            <div class="review-author">
+              <strong>Rajesh Sharma</strong>
+              <span>Andaman Family Vacation</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-date">7 months ago</span>
+            </div>
+            <p class="review-text">
+              "We completed our first international trip as a couple, and couldn't have asked for a better experience. From start to finish, everything was planned and executed flawlessly—comfortable hotels and stress-free transportation."
+            </p>
+            <div class="review-author">
+              <strong>Amit Jadhav</strong>
+              <span>International Couple Trip</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-date">6 months ago</span>
+            </div>
+            <p class="review-text">
+              "Booked as a group of 5 to Kedarnath and Badrinath Divine Shrines through Vakratunda Travels. Completed the trip at a very reasonable amount with fantastic hotel locations, food, and maintenance."
+            </p>
+            <div class="review-author">
+              <strong>Jala Chander</strong>
+              <span>Kedarnath &amp; Badrinath</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-date">7 months ago</span>
+            </div>
+            <p class="review-text">
+              "Recently me and friends traveled to Kedarnath, Badrinath &amp; other temples. Mr. Satish guided us and provided the best hotels and food near the temple. Successfully completed the trip without any problems."
+            </p>
+            <div class="review-author">
+              <strong>Naandu Vlogs</strong>
+              <span>Kedarnath &amp; Badrinath</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="review-date">2 years ago</span>
+            </div>
+            <p class="review-text">
+              "We travelled to Kashi, Ayodhya &amp; Nepal with Vakratund Travels. Overall it was good—hotel stays provided were very good and intercity transport was also good."
+            </p>
+            <div class="review-author">
+              <strong>Sushma Singh</strong>
+              <span>Kashi, Ayodhya &amp; Nepal</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="review-date">2 years ago</span>
+            </div>
+            <p class="review-text">
+              "My experience with Vakratund Travels was really amazing—budget friendly, hygienic stays with easy reachability, vehicle safety, best route map, and seamless train and flight arrangements."
+            </p>
+            <div class="review-author">
+              <strong>Poornima Mane</strong>
+              <span>Verified Traveller</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="enquire" style="padding-top:0;">
-      <div class="container enquiry-box">
-        <span class="eyebrow">Plan with our desk</span>
-        <h2 style="font-size:clamp(1.5rem,2.5vw,2.25rem);font-weight:700;">Send an enquiry on WhatsApp</h2>
-        <form class="enquiry-form" id="enquiry-form">
-          <div class="field">
-            <label for="service">Service</label>
-            <select id="service" name="service">
-              <option value="Holidays &amp; Hotels">Holidays &amp; Hotels</option>
-              <option value="Flights">Flights</option>
-              <option value="Visas">Visas</option>
-              <option value="Forex &amp; Insurance">Forex &amp; Insurance</option>
-              <option value="Trains &amp; Buses">Trains &amp; Buses</option>
-              <option value="Car Rentals">Car Rentals</option>
-            </select>
+    <section class="vt-enquiry-section" id="enquire">
+      <div class="vt-enquiry-glow vt-enquiry-glow--teal" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="vt-enquiry-panel" data-anim="enquiry-panel">
+          <div class="vt-stamp" data-anim="stamp" aria-hidden="true">Sending you to our desk.</div>
+          <h2 class="vt-enquiry-heading">Tell our desk where you want to go</h2>
+
+          <div class="vt-enquiry-grid">
+            <div>
+              <form id="vt-sentence-form" novalidate>
+                <fieldset class="vt-sentence-fieldset">
+                  <legend class="vt-sr-only">Enquiry sentence</legend>
+                  <div class="vt-sentence">
+                    <span class="phrase">I need
+                      <label class="vt-sr-only" for="vt-service">Service</label>
+                      <select class="vt-blank vt-blank--select" id="vt-service" name="service">
+                        <option value="holiday">a holiday</option>
+                        <option value="flights">flights</option>
+                        <option value="visa">a visa</option>
+                        <option value="car">a car</option>
+                        <option value="tickets">train or bus tickets</option>
+                        <option value="forex">forex or insurance</option>
+                      </select>
+                    </span>
+                    <span class="vt-sentence-dynamic" id="vt-sentence-dynamic"></span>
+                  </div>
+                </fieldset>
+
+                <p class="vt-enquiry-error" id="vt-enquiry-error" role="alert"></p>
+
+                <div class="vt-enquiry-actions">
+                  <div class="vt-submit-wrap">
+                    <span class="vt-btn-glow" aria-hidden="true"></span>
+                    <button class="vt-enquiry-submit" type="submit">Send to our desk</button>
+                  </div>
+                  <p class="vt-enquiry-status" id="vt-enquiry-status"></p>
+                </div>
+              </form>
+            </div>
+
+            <aside class="vt-preview-card" aria-label="WhatsApp message preview">
+              <div class="vt-preview-header">Your message to our desk</div>
+              <p class="vt-preview-hint" id="vt-preview-hint">Example. Your words appear here as you type.</p>
+              <div class="vt-preview-bubble-wrap">
+                <div class="vt-preview-bubble">
+                  <div class="vt-preview-text" id="vt-preview-text"></div>
+                  <div class="vt-preview-meta">
+                    <span class="vt-tabular" id="vt-preview-time"></span>
+                    <svg class="vt-double-tick" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+                      <path d="M1 6.5L4.2 9.7L10.5 2.5M6.5 6.5L9.7 9.7L16.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="vt-sr-only" aria-live="polite" id="vt-preview-live"></div>
+              <button class="vt-copy-btn" type="button" id="vt-copy-msg">Copy message</button>
+            </aside>
           </div>
-          <div class="field">
-            <label for="destination">Destination or route</label>
-            <input id="destination" name="destination" type="text" placeholder="Dubai, Singapore, Ladakh" required />
-          </div>
-          <div class="field">
-            <label for="dates">Travel date</label>
-            <input id="dates" name="dates" type="text" placeholder="Flexible or exact date" />
-          </div>
-          <button class="btn-lime" type="submit">Send to our desk</button>
-        </form>
+        </div>
       </div>
     </section>
   </main>
@@ -229,11 +502,29 @@
           <div class="vt-footer-col">
             <h2 class="vt-footer-heading">Contact</h2>
             <ul class="vt-footer-list">
-              <li><a class="vt-link vt-tabular" href="tel:+917799799144">+91 77997 99144</a></li>
-              <li><a class="vt-link vt-tabular" href="tel:+918885086669">+91 88850 86669</a></li>
               <li>
-                <a class="vt-link" href="mailto:vakratundtravelshyd@gmail.com">
-                  vakratundtravelshyd@gmail.com
+                <a class="vt-link vt-tabular vt-contact-link" href="tel:+917799799144">
+                  <svg class="vt-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>+91 77997 99144</span>
+                </a>
+              </li>
+              <li>
+                <a class="vt-link vt-tabular vt-contact-link" href="tel:+918885086669">
+                  <svg class="vt-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>+91 88850 86669</span>
+                </a>
+              </li>
+              <li>
+                <a class="vt-link vt-contact-link" href="mailto:vakratundtravelshyd@gmail.com">
+                  <svg class="vt-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>vakratundtravelshyd@gmail.com</span>
                 </a>
               </li>
             </ul>
@@ -255,7 +546,7 @@
             </address>
             <a
               class="vt-link"
-              href="https://maps.google.com/?q=Laxmi+Balaji+Complex+Begum+Bazar+Hyderabad+500012"
+              href="https://maps.app.goo.gl/KRDPBT7RHhXGhSVL8"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -274,10 +565,10 @@
 
       <div class="vt-footer-bottom vt-reveal">
         <p>&copy; 2026 Vakratund Travels. All rights reserved.</p>
-        <!-- TODO: replace with real photographer, license and source link before launch; delete this line if no photo is used -->
-        <p>Photo: <span>[PHOTOGRAPHER NAME], [LICENSE], [SOURCE LINK]</span></p>
       </div>
     </div>
+
+    <div class="vt-footer-watermark" aria-hidden="true">Vakratund Travels</div>
   </footer>
 
   <script type="module" src="/src/main.js"></script>

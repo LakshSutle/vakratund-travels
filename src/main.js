@@ -1,4 +1,6 @@
-import "./roavia.css";
+import "./destinations.css";
+import { initEnquiry } from "./js/enquiry.js";
+import { initMotion } from "./js/motion.js";
 
 const navBar = document.getElementById("nav-bar");
 window.addEventListener(
@@ -103,4 +105,39 @@ if (document.readyState !== "loading") {
   initFooter();
 } else {
   document.addEventListener("DOMContentLoaded", initFooter, { once: true });
+}
+
+
+const reviewsTrack = document.getElementById("reviews-track");
+document.getElementById("reviews-prev")?.addEventListener("click", () => {
+  reviewsTrack?.scrollBy({ left: -380, behavior: "smooth" });
+});
+document.getElementById("reviews-next")?.addEventListener("click", () => {
+  reviewsTrack?.scrollBy({ left: 380, behavior: "smooth" });
+});
+
+if (document.readyState !== "loading") {
+  initEnquiry();
+} else {
+  document.addEventListener("DOMContentLoaded", initEnquiry, { once: true });
+}
+
+if (document.readyState !== "loading") {
+  initMotion();
+} else {
+  document.addEventListener("DOMContentLoaded", initMotion, { once: true });
+}
+
+const destEl = document.getElementById("destinations");
+if (destEl) {
+  const destObs = new IntersectionObserver(
+    (entries) => {
+      if (entries[0]?.isIntersecting) {
+        destObs.disconnect();
+        import("./js/destinations-ring.js").then((m) => m.initDestinationsRing());
+      }
+    },
+    { rootMargin: "400px" }
+  );
+  destObs.observe(destEl);
 }
