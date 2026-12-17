@@ -2256,3 +2256,71 @@ body {
   border-radius: 8px;
   border: 1px solid var(--border);
 }
+
+/* ==========================================================================
+   Full Mobile Compatibility (<= 960px / <= 480px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .nav-bar {
+    flex-wrap: wrap;
+    border-radius: 20px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .nav-links {
+    display: flex;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vt-dest-detail {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vt-dest-detail .vt-btn-primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 136px 16px 40px;
+  }
+
+  .hero-bottom {
+    position: relative;
+    bottom: auto;
+    margin-top: 32px;
+  }
+
+  .vt-sentence {
+    font-size: 1.4rem;
+    line-height: 1.55;
+  }
+
+  .vt-month-popover,
+  .vt-cal-popover {
+    width: min(300px, calc(100vw - 48px));
+  }
+}
