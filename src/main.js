@@ -1,5 +1,5 @@
 import "./destinations.css";
-import { initEnquiry } from "./js/enquiry.js";
+import { initEnquiry, setService } from "./js/enquiry.js";
 import { initMotion } from "./js/motion.js";
 
 const navBar = document.getElementById("nav-bar");
@@ -140,4 +140,88 @@ if (destEl) {
     { rootMargin: "400px" }
   );
   destObs.observe(destEl);
+}
+
+const globeEl = document.getElementById("vt-globe-wrap");
+if (globeEl) {
+  const globeObs = new IntersectionObserver(
+    (entries) => {
+      if (entries[0]?.isIntersecting) {
+        globeObs.disconnect();
+        import("./js/particle-globe.js").then((m) => m.initParticleGlobe());
+      }
+    },
+    { rootMargin: "300px" }
+  );
+  globeObs.observe(globeEl);
+}
+
+document.getElementById("vt-plan-trip")?.addEventListener("click", () => {
+  setService("holiday");
+});
+
+const overviewStatusEl = document.getElementById("vt-overview-status");
+if (overviewStatusEl) {
+  const updateOverviewStatus = () => {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      hour: "numeric",
+      minute: "numeric",
+      hour12: false,
+    }).formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t)?.value || "";
+    const weekday = get("weekday");
+    const rawHour = Number(get("hour"));
+    const mins = (rawHour === 24 ? 0 : rawHour) * 60 + Number(get("minute"));
+    const isSun = weekday === "Sun";
+    const isSat = weekday === "Sat";
+    const open = isSun ? 780 : 630;
+    const close = isSun ? 1020 : 1260;
+    if (mins >= open && mins < close) {
+      overviewStatusEl.textContent = isSun
+        ? "Our desk is open until 5 pm today."
+        : "Our desk is open until 9 pm today.";
+    } else if (mins < open) {
+      overviewStatusEl.textContent = isSun
+        ? "Our desk opens at 1 pm today."
+        : "Our desk opens at 10:30 am today.";
+    } else {
+      overviewStatusEl.textContent = isSat
+        ? "Our desk opens tomorrow at 1 pm."
+        : "Our desk opens tomorrow at 10:30 am.";
+    }
+  };
+  updateOverviewStatus();
+  const ovTimer = setInterval(updateOverviewStatus, 60000);
+  window.addEventListener("pagehide", () => clearInterval(ovTimer), { once: true });
+}
+
+const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+if (navLinks.length) {
+  const setActiveNav = (id) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+    });
+  };
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const id = (link.getAttribute("href") || "").replace("#", "");
+      if (id) setActiveNav(id);
+    });
+  });
+
+  const navSections = ["top", "overview", "destinations", "enquire"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const navObs = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.find((e) => e.isIntersecting);
+      if (visible?.target?.id) setActiveNav(visible.target.id);
+    },
+    { rootMargin: "-35% 0px -55% 0px" }
+  );
+  navSections.forEach((sec) => navObs.observe(sec));
 }

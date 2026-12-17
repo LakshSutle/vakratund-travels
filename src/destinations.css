@@ -2003,3 +2003,256 @@ body {
   padding: 32px;
   gap: 24px;
 }
+
+/* ==========================================================================
+   Particle Globe in Overview Bento
+   ========================================================================== */
+#vt-globe-wrap {
+  background: var(--vt-midnight);
+}
+
+.vt-globe-canvas {
+  display: none;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+#vt-globe-wrap.is-globe-ready .vt-globe-canvas {
+  display: block;
+}
+
+#vt-globe-wrap.is-globe-ready .vt-globe-fallback {
+  display: none;
+}
+
+#vt-globe-wrap .bento-photo-overlay {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.vt-globe-canvas {
+  aspect-ratio: 1;
+  max-width: 640px;
+  margin-inline: auto;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.vt-globe-canvas:active {
+  cursor: grabbing;
+}
+
+.overview-copy .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.overview-copy .tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Overview Section v2: Alignment, Button, Globe Strip & Status
+   ========================================================================== */
+.overview-grid {
+  align-items: stretch;
+}
+
+.overview-copy {
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.vt-tag-check {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.vt-plan-btn {
+  min-height: 52px;
+  margin-top: 24px;
+}
+
+.overview-side {
+  gap: 24px;
+}
+
+.vt-link--light {
+  color: var(--ink);
+  min-height: 36px;
+}
+
+.vt-overview-status {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.vt-globe-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--vt-midnight);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 420px;
+}
+
+.vt-globe-stage {
+  position: relative;
+  flex: 0 0 70%;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.vt-globe-chip {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+}
+
+.vt-globe-strip {
+  flex: 1;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--vt-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vt-globe-strip h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.vt-globe-strip p {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.nav-bar.is-scrolled {
+  background: rgba(11, 22, 32, 0.72);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: var(--vt-white);
+}
+
+.nav-bar.is-scrolled .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.nav-bar.is-scrolled .nav-link.is-active,
+.nav-bar.is-scrolled .nav-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--vt-white);
+}
+
+/* ==========================================================================
+   Footer Link & Status Refinement
+   ========================================================================== */
+.vt-footer .vt-link {
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--vt-white);
+  padding-bottom: 2px;
+  background-image: linear-gradient(var(--brand-orange), var(--brand-orange));
+  background-position: 0 calc(100% - 8px);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 250ms ease-out, color 200ms ease;
+}
+
+.vt-footer .vt-link:hover,
+.vt-footer .vt-link:focus-visible {
+  color: var(--vt-white);
+  background-size: 100% 1px;
+}
+
+.vt-maps-link {
+  gap: 6px;
+}
+
+.vt-maps-arrow {
+  flex-shrink: 0;
+  transition: transform 200ms ease-out;
+}
+
+.vt-maps-link:hover .vt-maps-arrow,
+.vt-maps-link:focus-visible .vt-maps-arrow {
+  transform: translate(2px, -2px);
+}
+
+.vt-footer .vt-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+}
+
+.vt-footer .vt-footer-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--brand-orange);
+  flex-shrink: 0;
+}
+
+@media (hover: none) {
+  .vt-footer .vt-link {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4));
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-footer .vt-link,
+  .vt-maps-arrow {
+    transition: none;
+  }
+}
+
+.vt-dest-sub {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.review-photos {
+  display: flex;
+  gap: 8px;
+}
+
+.review-photos img {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}

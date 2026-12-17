@@ -44,7 +44,7 @@ export const SERVICES = {
     nounPlural: "passengers",
     hasOrigin: false,
     prep1: "for",
-    placeholder1: "Begum Bazar to the airport",
+    placeholder1: "Hyderabad to the airport",
     dateMode: "day",
     datePrep: "on",
   },
