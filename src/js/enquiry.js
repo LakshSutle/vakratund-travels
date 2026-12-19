@@ -729,14 +729,12 @@ export function initEnquiry() {
     }
 
     const msg = buildPlainMessage(false);
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     playStamp();
-    setTimeout(() => {
-      window.open(
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
-    }, 900);
+    const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+    if (!win) {
+      window.location.href = waUrl;
+    }
   });
 
   els.copyBtn?.addEventListener("click", async () => {
